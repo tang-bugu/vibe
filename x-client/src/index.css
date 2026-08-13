@@ -1,0 +1,234 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Playfair+Display:wght@700;900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: #000000;
+  color: #E7E9EA;
+  overflow: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Selection color */
+::selection {
+  background: rgba(29, 155, 240, 0.3);
+  color: #ffffff;
+}
+
+/* Glass morphism effect */
+.glass {
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #1D9BF0 0%, #7831c2 50%, #F91880 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Noise texture overlay */
+.noise-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Transition utilities */
+.transition-smooth {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Glow effects */
+.glow-blue {
+  box-shadow: 0 0 20px rgba(29, 155, 240, 0.3);
+}
+
+.glow-pink {
+  box-shadow: 0 0 20px rgba(249, 24, 128, 0.3);
+}
+
+/* Animated gradient border */
+@keyframes borderGlow {
+  0%, 100% { border-color: rgba(29, 155, 240, 0.3); }
+  50% { border-color: rgba(249, 24, 128, 0.3); }
+}
+
+.animated-border {
+  animation: borderGlow 3s ease-in-out infinite;
+  border: 1px solid rgba(29, 155, 240, 0.3);
+}
+
+/* Pulse animation for loading states */
+@keyframes subtlePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.subtle-pulse {
+  animation: subtlePulse 2s ease-in-out infinite;
+}
+
+/* Hover lift effect */
+.hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Shimmer effect for skeleton loaders */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.03) 25%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.03) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Typography scale */
+.text-display {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.text-body {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/* Button base styles */
+.btn-primary {
+  @apply bg-[#1D9BF0] text-white font-bold rounded-full px-6 py-2.5 
+         hover:bg-[#1A8CD8] transition-all duration-300 cursor-pointer
+         active:scale-95;
+ }
+
+.btn-secondary {
+  @apply border border-[#2F3336] text-[#E7E9EA] font-bold rounded-full 
+         px-6 py-2.5 hover:bg-white/5 transition-all duration-300 cursor-pointer
+         active:scale-95;
+ }
+
+/* Card styles */
+.card {
+  @apply border-b border-[#2F3336] hover:bg-white/[0.02] 
+         transition-all duration-300 cursor-pointer;
+ }
+
+/* Input styles */
+.input-field {
+  @apply w-full bg-transparent text-[#E7E9EA] border-none outline-none 
+         placeholder-[#71767B] text-lg;
+}
+
+/* Nav item styles */
+.nav-item {
+  @apply flex items-center gap-4 px-4 py-3 rounded-full text-xl 
+         transition-all duration-300 cursor-pointer hover:bg-white/5;
+}
+
+.nav-item.active {
+  @apply font-bold text-[#E7E9EA];
+}
+
+.nav-item:not(.active) {
+  @apply text-[#71767B];
+}
+
+/* Tweet action buttons */
+.tweet-action-btn {
+  @apply flex items-center gap-1 text-[#71767B] hover:text-[#1D9BF0] 
+         transition-all duration-300 cursor-pointer;
+}
+
+.tweet-action-btn.active {
+  @apply text-[#1D9BF0];
+}
+
+.tweet-action-btn.like.active {
+  @apply text-[#F91880];
+}
+
+.tweet-action-btn.retweet.active {
+  @apply text-[#00BA7C];
+}
+
+/* Badge styles */
+.badge {
+  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+}
+
+.badge-blue {
+  @apply bg-[#1D9BF0]/10 text-[#1D9BF0];
+}
+
+.badge-green {
+  @apply bg-[#00BA7C]/10 text-[#00BA7C];
+}
+
+.badge-pink {
+  @apply bg-[#F91880]/10 text-[#F91880];
+}
+
+/* Button styles */
+.btn-primary {
+  @apply bg-[#1D9BF0] text-white font-bold rounded-full 
+         hover:bg-[#1A8CD8] transition-all duration-300 
+         disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.btn-secondary {
+  @apply border border-[#2F3336] bg-transparent text-[#E7E9EA] 
+         font-bold rounded-full hover:bg-white/5 
+         transition-all duration-300;
+}
